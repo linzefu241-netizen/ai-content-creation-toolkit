@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free, local bilingual prompt builder for image and video creation.">
+<title>Creative Prompt Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#10121a;--panel:#181b26;--line:#303544;--text:#f0f1f7;--muted:#a1a8bb;--accent:#c5b4ff;--active:#292339;--green:#b4e9d2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{border-bottom:1px solid var(--line)}.head{max-width:1320px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.3px}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:var(--accent);color:#181122;font-size:22px}.headnote,.muted{color:var(--muted);font-size:13px}.wrap{max-width:1320px;margin:auto;padding:38px 32px 48px}h1{font-size:clamp(28px,4vw,45px);line-height:1.1;letter-spacing:-1.7px;margin:0 0 12px}h2{font-size:18px;margin:0;letter-spacing:-.3px}p{margin:0} .intro{color:var(--muted);max-width:760px}.mode{display:flex;gap:8px;margin:28px 0 20px;flex-wrap:wrap}.mode button,.secondary,.preset,.language button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:10px 14px}.mode button[aria-pressed=true],.language button[aria-pressed=true]{background:var(--active);color:var(--accent);border-color:#7564a8}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.section h3{font-size:13px;color:var(--accent);margin:0 0 13px;letter-spacing:.045em;text-transform:uppercase}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.wide{grid-column:1/-1}label{font-size:13px;font-weight:600;color:#d9dce6}input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);background:#11141e;color:var(--text);border-radius:8px;padding:10px 12px}select{min-height:44px}textarea{resize:vertical;min-height:84px}::placeholder{color:#788298}.presets{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}.preset{padding:7px 10px;font-size:12px}.preset:hover,.secondary:hover{border-color:var(--accent);color:var(--text)}.actions{display:flex;gap:8px;margin-top:22px;align-items:center}.primary{border:0;border-radius:9px;background:var(--accent);color:#211934;font-weight:750;padding:12px 16px}.primary:hover{background:#dfd6ff}.actions .primary{flex:1}.result{position:sticky;top:20px}.language{display:flex;gap:6px;margin-bottom:16px}.language button{padding:7px 11px;font-size:13px}.output{background:#11141e;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.output-head span{font-size:12px;color:var(--muted);font-weight:650}.output-head button{padding:6px 10px;font-size:12px}.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;min-height:100px}.negative .prompt{min-height:0;color:#bfc4d3}.status{min-height:24px;color:var(--green);font-size:13px;margin-top:12px}.hint{font-size:12px;color:var(--muted);margin-top:12px}footer{border-top:1px solid var(--line);padding:20px 32px;color:var(--muted);font-size:12px;text-align:center}[hidden]{display:none!important}.tag{font-size:12px;color:var(--green)}@media(max-width:800px){.layout{grid-template-columns:1fr}.result{position:static}.head,.wrap{padding-left:16px;padding-right:16px}.panel{padding:17px}.headnote{display:none}}@media(max-width:470px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}.panel-title{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="mark" aria-hidden="true">✦</span> Creative Prompt Builder</div><span class="headnote">Open, local &amp; no API key</span></div></header>
+<main class="wrap">
+<h1>Turn ideas into precise prompts.</h1>
+<p class="intro">Build structured English and Chinese prompts for image generation and image-to-video workflows. Everything runs in your browser using editable templates, not a connected AI model.</p>
+<nav class="mode" aria-label="Generation mode"><button type="button" data-mode="image" aria-pressed="true">Text to Image</button><button type="button" data-mode="video" aria-pressed="false">Image to Video</button></nav>
+<div class="layout">
+<section class="panel" aria-labelledby="settings-title">
+<div class="panel-title"><h2 id="settings-title">Prompt settings</h2><button class="secondary" id="reset" type="button">Reset</button></div>
+<form id="builder">
+<div class="fields">
+<div class="field wide"><label for="model">Target workflow</label><select id="model"><option value="generic">General / model-neutral</option><option value="grok">Grok Imagine</option><option value="comfy">ComfyUI / FLUX / Qwen Image</option><option value="wan">Wan Video</option></select><p class="muted" id="modelHint"></p></div>
+<div class="field wide"><label for="subjectEn">Subject / idea (English)</label><textarea id="subjectEn" placeholder="A portrait of a woman in a modern art gallery"></textarea></div>
+<div class="field wide"><label for="subjectZh">Subject / idea (Chinese, optional)</label><textarea id="subjectZh" placeholder="一位站在现代艺术馆中的女性肖像"></textarea></div>
+</div>
+<p class="muted" style="margin-top:12px">Try a preset</p><div class="presets"><button class="preset" data-preset="portrait" type="button">Editorial portrait</button><button class="preset" data-preset="product" type="button">Product studio</button><button class="preset" data-preset="landscape" type="button">Cinematic landscape</button></div>
+<div class="section"><h3>Visual direction</h3><div class="fields" id="visualFields"></div></div>
+<div class="section"><h3>Camera &amp; composition</h3><div class="fields" id="cameraFields"></div></div>
+<div class="section" id="motionSection" hidden><h3>Motion &amp; continuity</h3><div class="fields" id="motionFields"></div></div>
+<div class="section"><h3>Additional direction</h3><div class="fields"><div class="field"><label for="extraEn">Extra details (English)</label><textarea id="extraEn" placeholder="Specific styling, mood, or constraints"></textarea></div><div class="field"><label for="extraZh">Extra details (Chinese)</label><textarea id="extraZh" placeholder="具体造型、氛围或限制"></textarea></div><div class="field wide"><label><input type="checkbox" id="negative" checked style="width:auto;margin-right:7px"> Include suggested negative prompt</label></div></div></div>
+<div class="actions"><button type="submit" class="primary">Generate prompts</button></div>
+</form>
+</section>
+<section class="panel result" aria-labelledby="output-title">
+<div class="panel-title"><h2 id="output-title">Your prompt</h2><span class="tag">Template-based</span></div>
+<div class="language" aria-label="Output language"><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+<div class="output" id="enBox"><div class="output-head"><span>ENGLISH</span><button type="button" class="secondary" data-copy="en">Copy</button></div><div id="enOut" class="prompt"></div></div>
+<div class="output" id="zhBox"><div class="output-head"><span>简体中文</span><button type="button" class="secondary" data-copy="zh">Copy</button></div><div id="zhOut" class="prompt" lang="zh-Hans"></div></div>
+<div class="output negative" id="negBox"><div class="output-head"><span>NEGATIVE PROMPT</span><button type="button" class="secondary" data-copy="neg">Copy</button></div><div class="prompt" id="negOut"></div></div>
+<button type="button" class="primary" id="copyAll" style="width:100%">Copy visible prompts</button>
+<div class="status" role="status" aria-live="polite" id="status"></div>
+<p class="hint">Free-text fields are not automatically translated. Enter both versions for fully bilingual results. Model presets are writing styles, not official integrations. Use the result as a starting point and refine it in your chosen generator.</p>
+</section>
+</div>
+</main><footer>Creative Prompt Builder · Static, client-side toolkit · No accounts, API calls or external dependencies</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data={
+style:['Style',['Natural photography','自然摄影'],['Editorial fashion','时尚杂志摄影'],['Cinematic realism','电影级写实'],['High-end CGI','高质量CG渲染'],['Illustration','插画'],['Minimalist product photography','极简产品摄影']],
+scene:['Environment',['Modern interior','现代室内'],['Outdoor city street','城市街道'],['Natural landscape','自然风景'],['Studio backdrop','摄影棚背景'],['Art gallery','艺术展馆'],['Futuristic architecture','未来建筑']],
+light:['Lighting',['Soft window light','柔和窗光'],['Golden-hour sunlight','黄金时刻阳光'],['Diffused studio lighting','柔和棚拍布光'],['Low-key dramatic light','低调戏剧光'],['Neon rim light','霓虹轮廓光'],['Overcast daylight','阴天自然光']],
+color:['Color palette',['Natural neutral tones','自然中性色'],['Warm earth tones','暖色大地色'],['Cool blue-gray tones','冷蓝灰色调'],['Muted pastel colors','低饱和粉彩色'],['High-contrast monochrome','高对比黑白']],
+framing:['Framing',['Close-up','特写'],['Medium shot','中景'],['Full-body shot','全身景'],['Wide establishing shot','广角全景'],['Detail shot','细节特写']],
+angle:['Camera angle',['Eye level','平视'],['Low angle','低机位'],['High angle','高机位'],['Three-quarter view','四分之三侧面'],['Overhead view','俯拍']],
+lens:['Lens',['35mm cinematic lens','35毫米电影镜头'],['50mm natural perspective','50毫米自然视角'],['85mm portrait lens','85毫米人像镜头'],['24mm wide-angle lens','24毫米广角镜头'],['Macro lens','微距镜头']],
+ratio:['Aspect ratio',['16:9 landscape','16:9 横屏'],['9:16 vertical','9:16 竖屏'],['1:1 square','1:1 方形'],['4:5 portrait','4:5 竖幅']],
+action:['Subject action',['Subtle natural movement','轻微自然动作'],['Turns head slowly','缓慢转头'],['Walks forward naturally','自然向前行走'],['Remains still','保持静止'],['Gentle movement of fabric or leaves','衣物或树叶轻轻飘动']],
+move:['Camera movement',['Locked-off camera','固定机位'],['Slow dolly in','缓慢推进'],['Slow dolly out','缓慢拉远'],['Gentle tracking shot','轻柔跟拍'],['Smooth pan','平滑摇摄'],['Slow orbit','缓慢环绕']],
+speed:['Motion pace',['Slow and controlled','缓慢可控'],['Natural real-time motion','自然实时动作'],['Gentle gradual acceleration','轻柔渐进加速']],
+duration:['Suggested duration',['5 seconds','5秒'],['8 seconds','8秒'],['10 seconds','10秒']]
+};
+const groups={visualFields:['style','scene','light','color'],cameraFields:['framing','angle','lens','ratio'],motionFields:['action','move','speed','duration']};
+for(const [container,keys] of Object.entries(groups))for(const key of keys){
+ const field=document.createElement('div');field.className='field';
+ const label=document.createElement('label');label.htmlFor=key;label.textContent=data[key][0];
+ const select=document.createElement('select');select.id=key;select.add(new Option('Not specified',''));
+ data[key].slice(1).forEach((v,i)=>select.add(new Option(v[0],String(i+1))));
+ field.append(label,select);$(container).append(field);
+}
+const presets={
+ portrait:{subjectEn:'An elegant adult woman in a modern art gallery',subjectZh:'一位身处现代艺术馆的优雅成年女性',style:2,scene:5,light:1,color:2,framing:2,angle:4,lens:3,ratio:4,action:2,move:2,speed:1,duration:1},
+ product:{subjectEn:'A ceramic coffee cup on a clean pedestal',subjectZh:'置于简洁展台上的陶瓷咖啡杯',style:6,scene:4,light:3,color:1,framing:1,angle:1,lens:5,ratio:1,action:4,move:6,speed:1,duration:1},
+ landscape:{subjectEn:'A mountain valley with mist above a quiet lake',subjectZh:'薄雾笼罩着宁静湖面的山谷',style:3,scene:3,light:2,color:3,framing:4,angle:1,lens:4,ratio:1,action:5,move:5,speed:1,duration:2}
+};
+const modelHints={generic:'A general prompt suitable for many workflows.',grok:'Natural-language direction for Grok Imagine; no API integration.',comfy:'Descriptive image prompt; use the negative prompt only if your workflow supports it.',wan:'Motion-first writing style for Wan video workflows.'};
+let mode='image',language='both',last={en:'',zh:'',negEn:'',negZh:''};
+const inputValue=id=>$(id).value.trim();
+function selection(key,lang){const i=Number($(key).value);return i?data[key][i][lang==='en'?0:1]:''}
+function bilingual(enId,zhId,lang){return inputValue(lang==='en'?enId:zhId)||inputValue(lang==='en'?zhId:enId)}
+function assemble(lang){
+ const en=lang==='en',sep=en?'; ':'；',end=en?'.':'。',model=$('model').value;
+ const lines=[];
+ const add=(label,values)=>{const clean=values.filter(Boolean);if(clean.length)lines.push(label+clean.join(sep)+end)};
+ const subject=bilingual('subjectEn','subjectZh',lang);
+ const visual=['style','scene','light','color'].map(k=>selection(k,lang));
+ const camera=['framing','angle','lens','ratio'].map(k=>selection(k,lang));
+ if(mode==='video'){
+  lines.push(en?'Animate the provided reference image while preserving its subject identity, proportions and visual continuity.':'基于参考图生成动态视频，保持主体身份、比例和视觉连续性。');
+  if(subject)add(en?'Reference / subject: ':'参考图／主体：',[subject]);
+  const motion=()=>add(en?'Motion: ':'动作与运镜：',['action','move','speed','duration'].map(k=>selection(k,lang)));
+  if(model==='wan')motion();
+  add(en?'Visual direction: ':'视觉方向：',visual);
+  add(en?'Camera / composition: ':'镜头与构图：',camera);
+  if(model!=='wan')motion();
+  lines.push(en?'Maintain consistent lighting and stable geometry throughout; avoid abrupt cuts and unnatural deformation.':'全程保持光线一致、结构稳定，避免突兀切换和不自然变形。');
+ }else{
+  if(subject)add(en?'Subject: ':'主体：',[subject]);
+  add(en?'Visual direction: ':'视觉方向：',visual);
+  add(en?'Camera / composition: ':'镜头与构图：',camera);
+  lines.push(en?'Create a coherent image with intentional composition and consistent details.':'生成构图明确、细节一致的画面。');
+ }
+ if(model==='grok')lines.push(en?'Use natural, descriptive visual language and prioritize the requested subject and scene.':'使用自然、具体的视觉描述，优先保留所要求的主体和场景。');
+ if(model==='comfy')lines.push(en?'Treat aspect ratio and other technical settings as guidance to configure separately in the workflow.':'将画幅比例等技术参数作为工作流中单独设置的参考。');
+ if(model==='wan'&&mode==='video')lines.push(en?'Keep motion temporally consistent from the first frame to the final frame.':'保持从首帧到尾帧的时间连续性。');
+ add(en?'Additional details: ':'补充要求：',[bilingual('extraEn','extraZh',lang)]);
+ return lines.join('\n\n');
+}
+function render(){
+ last.en=assemble('en');last.zh=assemble('zh');
+ last.negEn=mode==='video'?'Flickering, sudden cuts, unstable faces, distorted limbs, inconsistent lighting, unintended camera shake.':'Blurry details, distorted anatomy, duplicate subjects, unintended text, watermarks, inconsistent lighting.';
+ last.negZh=mode==='video'?'画面闪烁、突兀切换、面部不稳定、肢体变形、光线不一致、非预期镜头抖动。':'细节模糊、人体结构变形、主体重复、非预期文字、水印、光线不一致。';
+ $('enOut').textContent=last.en;$('zhOut').textContent=last.zh;
+ $('negOut').textContent=negativeText();
+ $('enBox').hidden=language==='zh';$('zhBox').hidden=language==='en';$('negBox').hidden=!$('negative').checked;
+ $('modelHint').textContent=modelHints[$('model').value];
+}
+function negativeText(){return language==='en'?last.negEn:language==='zh'?last.negZh:last.negEn+'\n\n'+last.negZh}
+function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('motionSection').hidden=mode!=='video';if(mode==='image'&&$('model').value==='wan')$('model').value='generic';render()}
+function setLanguage(next){language=next;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));render()}
+function applyPreset(name){for(const [id,value] of Object.entries(presets[name]))$(id).value=String(value);render();$('status').textContent='Preset loaded.'}
+async function copy(text){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);$('status').textContent='Copied to clipboard.';return}catch{}}
+  const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy')}finally{area.remove()}if(!ok)throw Error('copy failed');
+  $('status').textContent='Copied to clipboard.';
+ }catch{$('status').textContent='Copy unavailable. Select the prompt text and copy manually.'}
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy==='neg'?negativeText():last[b.dataset.copy])));
+$('copyAll').addEventListener('click',()=>{const parts=[];if(language!=='zh')parts.push(last.en);if(language!=='en')parts.push(last.zh);if($('negative').checked)parts.push('Negative prompt / 负面提示词:\n'+negativeText());copy(parts.join('\n\n'))});
+$('builder').addEventListener('submit',e=>{e.preventDefault();render();$('status').textContent='Prompts updated.'});
+$('builder').addEventListener('input',()=>{$('status').textContent='';render()});
+$('builder').addEventListener('change',()=>{if($('model').value==='wan'&&mode==='image')setMode('video');else render()});
+$('reset').addEventListener('click',()=>{$('builder').reset();setMode('image');setLanguage('both');$('status').textContent='Settings reset.'});
+applyPreset('portrait');$('status').textContent='';
+</script>
+</body>
+</html>
